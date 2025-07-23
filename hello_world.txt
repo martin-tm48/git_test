@@ -1,0 +1,19 @@
+
+#include <iostream>
+#include <random>
+
+int main() {
+    // Initialize random number generator with a random seed
+    std::random_device rd;
+    std::mt19937 gen(rd()); // Mersenne Twister engine
+    std::uniform_int_distribution<> distr(1, 100); // Range [1, 100]
+
+    std::cout << "Here are 6 random numbers:\n";
+    for (int i = 0; i < 6; ++i) {
+        int random_number = distr(gen);
+        std::cout << random_number << " ";
+    }
+
+    std::cout << std::endl;
+    return 0;
+}
