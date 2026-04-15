@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdPush Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="6" fill="#6C5CE7"/>
+          <path d="M7 12L10 15L17 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1 class="app-title">AdPush</h1>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" id="notif-bell" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="badge" id="notif-badge">3</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </button>
+      <button class="tab" data-tab="create-ad">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Create Ad
+      </button>
+      <button class="tab" data-tab="accounts">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Accounts
+      </button>
+      <button class="tab" data-tab="notifications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        Messages
+      </button>
+      <button class="tab" data-tab="billing">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+          <line x1="1" y1="10" x2="23" y2="10"/>
+        </svg>
+        Billing
+      </button>
+    </nav>
+
+    <!-- Tab Content -->
+    <main class="content">
+
+      <!-- DASHBOARD TAB -->
+      <section class="tab-content active" id="dashboard">
+        <div class="section-header">
+          <h2>Analytics Overview</h2>
+          <select class="select-sm" id="date-range">
+            <option value="7d">Last 7 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+          </select>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Impressions</div>
+            <div class="stat-value">124,892</div>
+            <div class="stat-change positive">+12.5%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Clicks</div>
+            <div class="stat-value">8,431</div>
+            <div class="stat-change positive">+8.2%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Conversions</div>
+            <div class="stat-value">342</div>
+            <div class="stat-change negative">-2.1%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Spend</div>
+            <div class="stat-value">$2,847</div>
+            <div class="stat-change positive">+5.7%</div>
+          </div>
+        </div>
+
+        <!-- Platform breakdown -->
+        <div class="card">
+          <h3 class="card-title">Platform Performance</h3>
+          <div class="platform-stats">
+            <div class="platform-row">
+              <div class="platform-name">
+                <span class="platform-dot twitter"></span>Twitter / X
+              </div>
+              <div class="platform-bar-wrap">
+                <div class="platform-bar twitter" style="width: 72%"></div>
+              </div>
+              <span class="platform-val">3,210</span>
+            </div>
+            <div class="platform-row">
+              <div class="platform-name">
+                <span class="platform-dot facebook"></span>Facebook
+              </div>
+              <div class="platform-bar-wrap">
+                <div class="platform-bar facebook" style="width: 58%"></div>
+              </div>
+              <span class="platform-val">2,580</span>
+            </div>
+            <div class="platform-row">
+              <div class="platform-name">
+                <span class="platform-dot instagram"></span>Instagram
+              </div>
+              <div class="platform-bar-wrap">
+                <div class="platform-bar instagram" style="width: 45%"></div>
+              </div>
+              <span class="platform-val">1,891</span>
+            </div>
+            <div class="platform-row">
+              <div class="platform-name">
+                <span class="platform-dot tiktok"></span>TikTok
+              </div>
+              <div class="platform-bar-wrap">
+                <div class="platform-bar tiktok" style="width: 35%"></div>
+              </div>
+              <span class="platform-val">750</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Traffic by country -->
+        <div class="card">
+          <h3 class="card-title">Traffic by Country</h3>
+          <div class="country-list">
+            <div class="country-row">
+              <span class="country-flag">🇺🇸</span>
+              <span class="country-name">United States</span>
+              <span class="country-val">34%</span>
+            </div>
+            <div class="country-row">
+              <span class="country-flag">🇬🇧</span>
+              <span class="country-name">United Kingdom</span>
+              <span class="country-val">18%</span>
+            </div>
+            <div class="country-row">
+              <span class="country-flag">🇰🇪</span>
+              <span class="country-name">Kenya</span>
+              <span class="country-val">12%</span>
+            </div>
+            <div class="country-row">
+              <span class="country-flag">🇳🇬</span>
+              <span class="country-name">Nigeria</span>
+              <span class="country-val">9%</span>
+            </div>
+            <div class="country-row">
+              <span class="country-flag">🇮🇳</span>
+              <span class="country-name">India</span>
+              <span class="country-val">8%</span>
+            </div>
+            <div class="country-row">
+              <span class="country-flag">🇩🇪</span>
+              <span class="country-name">Germany</span>
+              <span class="country-val">6%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active campaigns -->
+        <div class="card">
+          <h3 class="card-title">Active Campaigns</h3>
+          <div class="campaign-list" id="campaign-list">
+            <div class="campaign-item">
+              <div class="campaign-info">
+                <span class="campaign-name">Summer Sale 2026</span>
+                <span class="campaign-platforms">
+                  <span class="chip twitter">X</span>
+                  <span class="chip facebook">FB</span>
+                  <span class="chip instagram">IG</span>
+                </span>
+              </div>
+              <div class="campaign-meta">
+                <span class="campaign-status active">Active</span>
+                <span class="campaign-clicks">2,341 clicks</span>
+              </div>
+            </div>
+            <div class="campaign-item">
+              <div class="campaign-info">
+                <span class="campaign-name">New Product Launch</span>
+                <span class="campaign-platforms">
+                  <span class="chip tiktok">TT</span>
+                  <span class="chip instagram">IG</span>
+                </span>
+              </div>
+              <div class="campaign-meta">
+                <span class="campaign-status active">Active</span>
+                <span class="campaign-clicks">1,102 clicks</span>
+              </div>
+            </div>
+            <div class="campaign-item">
+              <div class="campaign-info">
+                <span class="campaign-name">Brand Awareness Q2</span>
+                <span class="campaign-platforms">
+                  <span class="chip twitter">X</span>
+                  <span class="chip facebook">FB</span>
+                  <span class="chip tiktok">TT</span>
+                  <span class="chip instagram">IG</span>
+                </span>
+              </div>
+              <div class="campaign-meta">
+                <span class="campaign-status paused">Paused</span>
+                <span class="campaign-clicks">4,988 clicks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CREATE AD TAB -->
+      <section class="tab-content" id="create-ad">
+        <h2>Create New Ad</h2>
+        <form class="ad-form" id="ad-form">
+          <div class="form-group">
+            <label for="ad-title">Ad Title</label>
+            <input type="text" id="ad-title" placeholder="e.g. Summer Sale 2026" required>
+          </div>
+
+          <div class="form-group">
+            <label for="ad-body">Ad Copy</label>
+            <textarea id="ad-body" rows="4" placeholder="Write your ad text here..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="ad-image">Image / Media</label>
+            <div class="file-upload" id="file-upload-area">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span>Click or drag to upload</span>
+              <input type="file" id="ad-image" accept="image/*,video/*" hidden>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ad-link">Destination URL</label>
+            <input type="url" id="ad-link" placeholder="https://yoursite.com/landing">
+          </div>
+
+          <div class="form-group">
+            <label>Target Platforms</label>
+            <div class="platform-checkboxes">
+              <label class="checkbox-label">
+                <input type="checkbox" name="platform" value="twitter" checked>
+                <span class="checkbox-custom twitter"></span>
+                Twitter / X
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="platform" value="facebook" checked>
+                <span class="checkbox-custom facebook"></span>
+                Facebook
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="platform" value="instagram" checked>
+                <span class="checkbox-custom instagram"></span>
+                Instagram
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="platform" value="tiktok" checked>
+                <span class="checkbox-custom tiktok"></span>
+                TikTok
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group half">
+              <label for="ad-budget">Daily Budget ($)</label>
+              <input type="number" id="ad-budget" placeholder="50" min="1" step="1" required>
+            </div>
+            <div class="form-group half">
+              <label for="ad-duration">Duration (days)</label>
+              <input type="number" id="ad-duration" placeholder="7" min="1" step="1" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Target Countries</label>
+            <div class="tag-input-wrap">
+              <div class="tags" id="country-tags">
+                <span class="tag">United States <button class="tag-remove" data-country="US">&times;</button></span>
+              </div>
+              <select id="add-country" class="select-sm">
+                <option value="">+ Add country</option>
+                <option value="US">United States</option>
+                <option value="GB">United Kingdom</option>
+                <option value="KE">Kenya</option>
+                <option value="NG">Nigeria</option>
+                <option value="IN">India</option>
+                <option value="DE">Germany</option>
+                <option value="FR">France</option>
+                <option value="BR">Brazil</option>
+                <option value="ZA">South Africa</option>
+                <option value="AU">Australia</option>
+                <option value="CA">Canada</option>
+                <option value="JP">Japan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Target Audience</label>
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="age-min" class="sub-label">Min Age</label>
+                <input type="number" id="age-min" placeholder="18" min="13" max="65">
+              </div>
+              <div class="form-group half">
+                <label for="age-max" class="sub-label">Max Age</label>
+                <input type="number" id="age-max" placeholder="55" min="13" max="65">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="interests" class="sub-label">Interests (comma separated)</label>
+              <input type="text" id="interests" placeholder="tech, fashion, sports...">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Schedule</label>
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="start-date" class="sub-label">Start Date</label>
+                <input type="date" id="start-date">
+              </div>
+              <div class="form-group half">
+                <label for="start-time" class="sub-label">Start Time</label>
+                <input type="time" id="start-time" value="09:00">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="publish-btn">
+            Push Ad to All Platforms
+          </button>
+        </form>
+
+        <!-- Success modal -->
+        <div class="modal-overlay" id="success-modal">
+          <div class="modal">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 12l3 3 5-5"/>
+            </svg>
+            <h3>Ad Published!</h3>
+            <p>Your ad has been pushed to the selected platforms. You can track its performance on the Dashboard.</p>
+            <button class="btn btn-primary" id="close-modal">Go to Dashboard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOUNTS TAB -->
+      <section class="tab-content" id="accounts">
+        <h2>Connected Accounts</h2>
+        <p class="section-desc">Connect your social media accounts to push ads directly from AdPush.</p>
+
+        <div class="account-list">
+          <div class="account-card">
+            <div class="account-info">
+              <div class="account-icon twitter">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="account-name">Twitter / X</div>
+                <div class="account-status connected">Connected as @yourhandle</div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline disconnect" data-platform="twitter">Disconnect</button>
+          </div>
+
+          <div class="account-card">
+            <div class="account-info">
+              <div class="account-icon facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="account-name">Facebook</div>
+                <div class="account-status connected">Connected - Business Page</div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline disconnect" data-platform="facebook">Disconnect</button>
+          </div>
+
+          <div class="account-card">
+            <div class="account-info">
+              <div class="account-icon instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="account-name">Instagram</div>
+                <div class="account-status not-connected">Not connected</div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-primary connect" data-platform="instagram">Connect</button>
+          </div>
+
+          <div class="account-card">
+            <div class="account-info">
+              <div class="account-icon tiktok">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.48v-7.15a8.16 8.16 0 005.58 2.18v-3.45a4.85 4.85 0 01-2-.57z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="account-name">TikTok</div>
+                <div class="account-status not-connected">Not connected</div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-primary connect" data-platform="tiktok">Connect</button>
+          </div>
+        </div>
+
+        <div class="card mt-16">
+          <h3 class="card-title">API Configuration</h3>
+          <p class="section-desc">Add your platform API credentials for full integration.</p>
+          <div class="form-group">
+            <label for="twitter-api-key">Twitter / X API Key</label>
+            <input type="password" id="twitter-api-key" placeholder="Enter API key...">
+          </div>
+          <div class="form-group">
+            <label for="meta-api-key">Meta (Facebook/Instagram) API Key</label>
+            <input type="password" id="meta-api-key" placeholder="Enter API key...">
+          </div>
+          <div class="form-group">
+            <label for="tiktok-api-key">TikTok API Key</label>
+            <input type="password" id="tiktok-api-key" placeholder="Enter API key...">
+          </div>
+          <button class="btn btn-primary" id="save-api-keys">Save API Keys</button>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS TAB -->
+      <section class="tab-content" id="notifications">
+        <div class="section-header">
+          <h2>Notifications & Messages</h2>
+          <button class="btn btn-sm btn-outline" id="mark-all-read">Mark all read</button>
+        </div>
+
+        <div class="notification-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="leads">Leads</button>
+          <button class="filter-btn" data-filter="messages">Messages</button>
+          <button class="filter-btn" data-filter="alerts">Alerts</button>
+        </div>
+
+        <div class="notification-list" id="notification-list">
+          <div class="notification-item unread" data-type="leads">
+            <div class="notif-icon lead">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="notif-content">
+              <div class="notif-title">New lead from Facebook</div>
+              <div class="notif-body">John M. is interested in "Summer Sale 2026" - wants pricing details for bulk orders.</div>
+              <div class="notif-meta">
+                <span class="notif-platform facebook">Facebook</span>
+                <span class="notif-time">5 min ago</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="notification-item unread" data-type="messages">
+            <div class="notif-icon message">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div class="notif-content">
+              <div class="notif-title">DM from @sarah_styles</div>
+              <div class="notif-body">Hi! I saw your ad on Instagram. Do you ship internationally? I'm based in London.</div>
+              <div class="notif-meta">
+                <span class="notif-platform instagram">Instagram</span>
+                <span class="notif-time">23 min ago</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="notification-item unread" data-type="leads">
+            <div class="notif-icon lead">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="notif-content">
+              <div class="notif-title">New lead from TikTok</div>
+              <div class="notif-body">Grace W. commented on your ad: "This looks amazing! Where can I order?"</div>
+              <div class="notif-meta">
+                <span class="notif-platform tiktok">TikTok</span>
+                <span class="notif-time">1 hour ago</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="notification-item" data-type="alerts">
+            <div class="notif-icon alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="notif-content">
+              <div class="notif-title">Budget alert</div>
+              <div class="notif-body">"Brand Awareness Q2" has reached 90% of its daily budget on Twitter/X.</div>
+              <div class="notif-meta">
+                <span class="notif-platform twitter">Twitter/X</span>
+                <span class="notif-time">2 hours ago</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="notification-item" data-type="messages">
+            <div class="notif-icon message">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div class="notif-content">
+              <div class="notif-title">Reply from @techdeals_ng</div>
+              <div class="notif-body">Thanks for the info! I'll place an order this weekend.</div>
+              <div class="notif-meta">
+                <span class="notif-platform twitter">Twitter/X</span>
+                <span class="notif-time">5 hours ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BILLING TAB -->
+      <section class="tab-content" id="billing">
+        <h2>Billing & Payments</h2>
+
+        <div class="card">
+          <h3 class="card-title">Current Plan</h3>
+          <div class="plan-info">
+            <div class="plan-badge">Pro</div>
+            <div class="plan-details">
+              <div class="plan-price">$49<span>/month</span></div>
+              <div class="plan-desc">Unlimited ads, all platforms, priority support</div>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="change-plan">Change Plan</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Payment Method</h3>
+          <div class="payment-method" id="current-payment">
+            <div class="card-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="1.5">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+              </svg>
+            </div>
+            <div class="card-details">
+              <div class="card-number">**** **** **** 4242</div>
+              <div class="card-expiry">Expires 09/2027</div>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="update-payment">Update Payment Method</button>
+        </div>
+
+        <!-- Add payment modal -->
+        <div class="modal-overlay" id="payment-modal">
+          <div class="modal">
+            <h3>Update Payment Method</h3>
+            <p class="section-desc">Enter your card details. Payments are processed securely via Stripe.</p>
+            <form id="payment-form">
+              <div class="form-group">
+                <label for="card-name">Name on Card</label>
+                <input type="text" id="card-name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="4242 4242 4242 4242" maxlength="19" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group half">
+                  <label for="card-exp">Expiry</label>
+                  <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="form-group half">
+                  <label for="card-cvc">CVC</label>
+                  <input type="text" id="card-cvc" placeholder="123" maxlength="4" required>
+                </div>
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="cancel-payment">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Card</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Ad Spend Summary</h3>
+          <div class="spend-summary">
+            <div class="spend-row">
+              <span>This month</span>
+              <span class="spend-val">$1,247.00</span>
+            </div>
+            <div class="spend-row">
+              <span>Last month</span>
+              <span class="spend-val">$2,103.00</span>
+            </div>
+            <div class="spend-row">
+              <span>Total lifetime</span>
+              <span class="spend-val">$12,891.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Billing History</h3>
+          <div class="billing-history">
+            <div class="billing-row">
+              <div>
+                <div class="billing-desc">Pro Plan - April 2026</div>
+                <div class="billing-date">Apr 1, 2026</div>
+              </div>
+              <div class="billing-amount">$49.00</div>
+            </div>
+            <div class="billing-row">
+              <div>
+                <div class="billing-desc">Ad Spend - March 2026</div>
+                <div class="billing-date">Mar 31, 2026</div>
+              </div>
+              <div class="billing-amount">$2,103.00</div>
+            </div>
+            <div class="billing-row">
+              <div>
+                <div class="billing-desc">Pro Plan - March 2026</div>
+                <div class="billing-date">Mar 1, 2026</div>
+              </div>
+              <div class="billing-amount">$49.00</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
